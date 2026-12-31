@@ -1,0 +1,359 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont,
+      "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: var(--bg-canvas);
+    background-image:
+      radial-gradient(
+        circle at 12% 8%,
+        rgba(13, 110, 253, 0.09) 0%,
+        rgba(13, 110, 253, 0) 42%
+      ),
+      radial-gradient(
+        circle at 88% 18%,
+        rgba(14, 165, 233, 0.085) 0%,
+        rgba(14, 165, 233, 0) 40%
+      ),
+      radial-gradient(
+        circle at 52% 85%,
+        rgba(15, 118, 110, 0.055) 0%,
+        rgba(15, 118, 110, 0) 46%
+      );
+    background-attachment: fixed;
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+
+  html.dark body {
+    background-color: var(--bg-canvas);
+    background-image:
+      radial-gradient(
+        circle at 14% 10%,
+        rgba(59, 130, 246, 0.16) 0%,
+        rgba(59, 130, 246, 0) 44%
+      ),
+      radial-gradient(
+        circle at 86% 18%,
+        rgba(14, 165, 233, 0.12) 0%,
+        rgba(14, 165, 233, 0) 42%
+      ),
+      radial-gradient(
+        circle at 50% 88%,
+        rgba(20, 184, 166, 0.09) 0%,
+        rgba(20, 184, 166, 0) 48%
+      );
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--brand-blue);
+    outline-offset: 2px;
+  }
+
+  select.mrtasky-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+  }
+
+  select.mrtasky-select::picker-icon {
+    display: none;
+  }
+
+  html.dark select option {
+    background-color: #0e1d31;
+    color: #f1f6fc;
+  }
+}
+
+/* Native View Transitions — Expanding Circle Reveal from Theme Toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Wide Fluid Container — breathes naturally across 1440px–1920px+ screens */
+.container-wide {
+  width: 100%;
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-wide {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-wide {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  .container-wide {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}
+
+/* Cohesive Frosted Glassmorphism Surfaces */
+.glass-surface {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+}
+
+.glass-surface-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid var(--glass-strong-border);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 var(--glass-specular);
+}
+
+.glass-dark {
+  background: var(--glass-dark-bg);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid var(--glass-dark-border);
+  box-shadow:
+    0 24px 52px -14px rgba(7, 20, 34, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.glass-chip-dark {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+/* Nocturnal Blueprint Dark Mode Harmonization Across All Utility Classes */
+html.dark .bg-white {
+  background-color: var(--bg-surface);
+}
+html.dark .bg-white\/95,
+html.dark .bg-white\/92,
+html.dark .bg-white\/90,
+html.dark .bg-white\/88,
+html.dark .bg-white\/85,
+html.dark .bg-white\/80,
+html.dark .bg-white\/75 {
+  background-color: rgba(14, 29, 49, 0.84);
+}
+html.dark .bg-white\/50,
+html.dark .bg-white\/35 {
+  background-color: rgba(14, 29, 49, 0.48);
+}
+html.dark .bg-\[\#F7F9FC\],
+html.dark .bg-\[\#F3F7FC\]\/85 {
+  background-color: rgba(19, 38, 63, 0.78);
+}
+html.dark .bg-\[\#EEF3F8\],
+html.dark .bg-\[\#E9F0F8\],
+html.dark .bg-\[\#EEF3F8\]\/80 {
+  background-color: var(--bg-subtle);
+}
+html.dark .bg-\[\#E3ECF4\] {
+  background-color: #19304c;
+}
+html.dark .bg-\[\#EBF3FF\],
+html.dark .bg-\[\#EBF3FF\]\/60,
+html.dark .bg-\[\#EBF3FF\]\/55 {
+  background-color: var(--brand-blue-soft);
+}
+html.dark .bg-\[\#E6F7F5\] {
+  background-color: var(--semantic-success-soft);
+}
+html.dark .bg-\[\#FEF3C7\] {
+  background-color: var(--semantic-warning-soft);
+}
+html.dark .bg-\[\#FEF2F2\],
+html.dark .bg-\[\#FEF2F2\]\/75,
+html.dark .bg-\[\#FEF2F2\]\/60,
+html.dark .bg-\[\#FEF2F2\]\/30 {
+  background-color: var(--semantic-danger-soft);
+}
+
+html.dark .text-\[\#0F2942\] {
+  color: var(--text-primary);
+}
+html.dark .text-\[\#435970\] {
+  color: var(--text-secondary);
+}
+html.dark .text-\[\#62778C\] {
+  color: var(--text-muted);
+}
+html.dark .text-\[\#0B5ED7\] {
+  color: var(--brand-blue-text);
+}
+html.dark .text-\[\#0F766E\] {
+  color: var(--semantic-success);
+}
+html.dark .text-\[\#B45309\] {
+  color: var(--semantic-warning);
+}
+html.dark .text-\[\#DC2626\] {
+  color: var(--semantic-danger);
+}
+
+html.dark .placeholder\:text-\[\#62778C\]::placeholder {
+  color: var(--text-muted);
+}
+
+html.dark .border-\[\#D8E2EC\],
+html.dark .border-\[\#D8E2EC\]\/80,
+html.dark .border-\[\#D8E2EC\]\/70,
+html.dark .border-\[\#D8E2EC\]\/65,
+html.dark .border-\[\#EEF3F8\],
+html.dark .border-white,
+html.dark .border-white\/70 {
+  border-color: var(--border-default);
+}
+html.dark .border-\[\#B8C7D8\] {
+  border-color: var(--border-strong);
+}
+
+html.dark .divide-\[\#EEF3F8\] > :not(:last-child),
+html.dark .divide-\[\#D8E2EC\]\/60 > :not(:last-child) {
+  border-color: var(--border-default);
+}
+
+html.dark .hover\:bg-white:hover,
+html.dark .hover\:bg-white\/92:hover,
+html.dark .hover\:bg-white\/90:hover,
+html.dark .hover\:bg-white\/88:hover,
+html.dark .hover\:bg-white\/75:hover,
+html.dark .hover\:bg-\[\#F7F9FC\]:hover,
+html.dark .hover\:bg-\[\#EEF3F8\]:hover,
+html.dark .hover\:bg-\[\#E2EBF3\]:hover,
+html.dark .hover\:bg-\[\#0F2942\]\/\[0\.06\]:hover {
+  background-color: rgba(30, 56, 89, 0.78);
+}
+html.dark .hover\:bg-\[\#EBF3FF\]:hover,
+html.dark .hover\:bg-\[\#EBF3FF\]\/50:hover {
+  background-color: rgba(59, 130, 246, 0.22);
+}
+html.dark .hover\:bg-\[\#FEF2F2\]:hover {
+  background-color: rgba(239, 68, 68, 0.22);
+}
+html.dark .hover\:text-\[\#0F2942\]:hover {
+  color: var(--text-primary);
+}
+html.dark .hover\:text-\[\#0B5ED7\]:hover {
+  color: var(--brand-blue-text);
+}
+html.dark .hover\:border-white:hover,
+html.dark .hover\:border-\[\#B8C7D8\]:hover {
+  border-color: var(--border-strong);
+}
+html.dark .focus\:bg-white:focus {
+  background-color: #132844;
+}
+html.dark .disabled\:bg-\[\#EEF3F8\]:disabled {
+  background-color: rgba(20, 39, 64, 0.65);
+}
+html.dark .disabled\:text-\[\#62778C\]:disabled {
+  color: var(--text-muted);
+}
+
+/* Dark Mode Leaflet Map Styling */
+html.dark .leaflet-container {
+  background: #0a1626;
+}
+html.dark .leaflet-tile-pane {
+  filter: invert(96%) hue-rotate(185deg) brightness(92%) contrast(90%)
+    saturate(86%);
+}
+html.dark .leaflet-popup-content-wrapper,
+html.dark .leaflet-popup-tip {
+  background: #0e1d31;
+  color: #f1f6fc;
+  border: 1px solid rgba(148, 179, 214, 0.24);
+  box-shadow: var(--shadow-lg);
+}
+html.dark .leaflet-control-attribution {
+  background: rgba(11, 24, 42, 0.85) !important;
+  color: #94a3b8 !important;
+}
+html.dark .leaflet-control-attribution a {
+  color: #60a5fa !important;
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: slashed-zero tabular-nums;
+}
+
+.tabular-nums-strict {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Official E-Receipt Print Isolation */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #mrtasky-printable-receipt,
+  #mrtasky-printable-receipt * {
+    visibility: visible !important;
+  }
+  #mrtasky-printable-receipt {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    color: #0f2942 !important;
+    padding: 24px !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

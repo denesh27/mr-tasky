@@ -1,0 +1,212 @@
+{
+  "tables": {
+    "categories": [
+      {
+        "table_name": "categories",
+        "column_name": "categoryid",
+        "data_type": "character varying",
+        "is_nullable": "NO"
+      },
+      {
+        "table_name": "categories",
+        "column_name": "categoryname",
+        "data_type": "character varying",
+        "is_nullable": "NO"
+      },
+      {
+        "table_name": "categories",
+        "column_name": "description",
+        "data_type": "text",
+        "is_nullable": "YES"
+      },
+      {
+        "table_name": "categories",
+        "column_name": "category_image",
+        "data_type": "text",
+        "is_nullable": "YES"
+      }
+    ],
+    "provider_profiles": [
+      {
+        "table_name": "provider_profiles",
+        "column_name": "profile_id",
+        "data_type": "integer",
+        "is_nullable": "NO"
+      },
+      {
+        "table_name": "provider_profiles",
+        "column_name": "user_id",
+        "data_type": "integer",
+        "is_nullable": "NO"
+      },
+      {
+        "table_name": "provider_profiles",
+        "column_name": "phone_number",
+        "data_type": "character varying",
+        "is_nullable": "YES"
+      },
+      {
+        "table_name": "provider_profiles",
+        "column_name": "location",
+        "data_type": "text",
+        "is_nullable": "YES"
+      },
+      {
+        "table_name": "provider_profiles",
+        "column_name": "profile_image",
+        "data_type": "character varying",
+        "is_nullable": "YES"
+      },
+      {
+        "table_name": "provider_profiles",
+        "column_name": "category_ids",
+        "data_type": "ARRAY",
+        "is_nullable": "YES"
+      },
+      {
+        "table_name": "provider_profiles",
+        "column_name": "service_rates",
+        "data_type": "jsonb",
+        "is_nullable": "YES"
+      },
+      {
+        "table_name": "provider_profiles",
+        "column_name": "latitude",
+        "data_type": "numeric",
+        "is_nullable": "YES"
+      },
+      {
+        "table_name": "provider_profiles",
+        "column_name": "longitude",
+        "data_type": "numeric",
+        "is_nullable": "YES"
+      }
+    ],
+    "provider_verifications": [
+      {
+        "table_name": "provider_verifications",
+        "column_name": "verification_id",
+        "data_type": "integer",
+        "is_nullable": "NO"
+      },
+      {
+        "table_name": "provider_verifications",
+        "column_name": "user_id",
+        "data_type": "integer",
+        "is_nullable": "NO"
+      },
+      {
+        "table_name": "provider_verifications",
+        "column_name": "full_name",
+        "data_type": "character varying",
+        "is_nullable": "NO"
+      },
+      {
+        "table_name": "provider_verifications",
+        "column_name": "id_front_path",
+        "data_type": "character varying",
+        "is_nullable": "NO"
+      },
+      {
+        "table_name": "provider_verifications",
+        "column_name": "id_back_path",
+        "data_type": "character varying",
+        "is_nullable": "YES"
+      },
+      {
+        "table_name": "provider_verifications",
+        "column_name": "experience_photos",
+        "data_type": "jsonb",
+        "is_nullable": "NO"
+      },
+      {
+        "table_name": "provider_verifications",
+        "column_name": "status",
+        "data_type": "character varying",
+        "is_nullable": "YES"
+      },
+      {
+        "table_name": "provider_verifications",
+        "column_name": "admin_remarks",
+        "data_type": "text",
+        "is_nullable": "YES"
+      },
+      {
+        "table_name": "provider_verifications",
+        "column_name": "submitted_at",
+        "data_type": "timestamp without time zone",
+        "is_nullable": "YES"
+      },
+      {
+        "table_name": "provider_verifications",
+        "column_name": "id_selfie_path",
+        "data_type": "character varying",
+        "is_nullable": "YES"
+      }
+    ],
+    "users": [
+      {
+        "table_name": "users",
+        "column_name": "id",
+        "data_type": "integer",
+        "is_nullable": "NO"
+      },
+      {
+        "table_name": "users",
+        "column_name": "name",
+        "data_type": "character varying",
+        "is_nullable": "NO"
+      },
+      {
+        "table_name": "users",
+        "column_name": "email",
+        "data_type": "character varying",
+        "is_nullable": "NO"
+      },
+      {
+        "table_name": "users",
+        "column_name": "password",
+        "data_type": "text",
+        "is_nullable": "NO"
+      },
+      {
+        "table_name": "users",
+        "column_name": "role",
+        "data_type": "character varying",
+        "is_nullable": "YES"
+      },
+      {
+        "table_name": "users",
+        "column_name": "verification_status",
+        "data_type": "character varying",
+        "is_nullable": "YES"
+      },
+      {
+        "table_name": "users",
+        "column_name": "reset_password_token",
+        "data_type": "character varying",
+        "is_nullable": "YES"
+      },
+      {
+        "table_name": "users",
+        "column_name": "reset_password_expires",
+        "data_type": "timestamp without time zone",
+        "is_nullable": "YES"
+      }
+    ]
+  },
+  "foreignKeys": [
+    {
+      "table_name": "provider_profiles",
+      "column_name": "user_id",
+      "foreign_table_name": "users",
+      "foreign_column_name": "id"
+    },
+    {
+      "table_name": "provider_verifications",
+      "column_name": "user_id",
+      "foreign_table_name": "users",
+      "foreign_column_name": "id"
+    }
+  ]
+}

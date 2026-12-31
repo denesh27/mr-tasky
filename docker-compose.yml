@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${PG_USER:-postgres}
+      POSTGRES_PASSWORD: ${PG_PASSWORD:-mrtasky_dev_pass}
+      POSTGRES_DB: ${PG_DATABASE:-tasky}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PG_USER:-postgres} -d ${PG_DATABASE:-tasky}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      PG_HOST: postgres
+      PG_PORT: 5432
+      PG_USER: ${PG_USER:-postgres}
+      PG_PASSWORD: ${PG_PASSWORD:-mrtasky_dev_pass}
+      PG_DATABASE: ${PG_DATABASE:-tasky}
+      JWT_SECRET: ${JWT_SECRET:-replace_with_a_strong_32_char_secret_key!}
+      CLIENT_URL: http://localhost:8080
+      FRONTEND_URL: http://localhost:8080
+      COOKIE_SECURE: "false"
+      COOKIE_SAME_SITE: lax
+      ENABLE_DEMO_LOGIN: "true"
+      STORAGE_DRIVER: local
+    volumes:
+      - public_uploads:/app/uploads
+      - secure_uploads:/app/secure_uploads
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  postgres_data:
+  public_uploads:
+  secure_uploads:

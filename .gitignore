@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+
+# Build outputs
+dist/
+frontend/dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Environment files & secrets
+.env
+.env.*
+backend/.env
+backend/.env.*
+frontend/.env
+frontend/.env.*
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+
+# Uploaded user/KYC media (keep directories, never commit real uploads or ID docs)
+backend/secure_uploads/*
+!backend/secure_uploads/.gitkeep
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Logs & OS artifacts
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.superpowers/

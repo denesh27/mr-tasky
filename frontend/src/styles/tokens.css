@@ -1,0 +1,136 @@
+:root {
+  /* 70% Daylight Architectural Canvas & Frosted Surfaces */
+  --bg-canvas: #f3f7fc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #e9f0f8;
+  --border-default: #d5e0ec;
+  --border-strong: #b4c5d8;
+
+  /* Frosted Glassmorphism Tokens */
+  --glass-bg: rgba(255, 255, 255, 0.74);
+  --glass-bg-strong: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(255, 255, 255, 0.82);
+  --glass-strong-border: rgba(255, 255, 255, 0.92);
+  --glass-specular: rgba(255, 255, 255, 0.95);
+  --glass-ring: rgba(15, 41, 66, 0.07);
+  --glass-dark-bg: rgba(15, 41, 66, 0.62);
+  --glass-dark-border: rgba(255, 255, 255, 0.18);
+
+  /* Hero Bottom Canvas Blend */
+  --hero-bottom-fade: linear-gradient(
+    to top,
+    rgba(243, 247, 252, 1) 0%,
+    rgba(243, 247, 252, 0.45) 45%,
+    rgba(243, 247, 252, 0) 100%
+  );
+
+  /* 20% Deep Workshop Navy Anchor & High-Contrast Ink */
+  --brand-navy: #0f2942;
+  --brand-navy-elevated: #173a5e;
+  --text-primary: #0f2942;
+  --text-secondary: #435970;
+  --text-muted: #62778c;
+
+  /* 10% Blueprint Blue Interactive Primary */
+  --brand-blue: #0d6efd;
+  --brand-blue-hover: #0a58ca;
+  --brand-blue-text: #0b5ed7;
+  --brand-blue-soft: #ebf3ff;
+
+  /* Functional Semantic Roles */
+  --semantic-success: #0f766e;
+  --semantic-success-soft: #e6f7f5;
+  --semantic-whatsapp: #15803d;
+  --semantic-whatsapp-hover: #166534;
+  --semantic-warning: #b45309;
+  --semantic-warning-soft: #fef3c7;
+  --semantic-star: #f59e0b;
+  --semantic-danger: #dc2626;
+  --semantic-danger-soft: #fef2f2;
+
+  /* Radii Hierarchy */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+
+  /* Navy-Tinted Elevation & Glass Shadows */
+  --shadow-sm:
+    0 1px 2px rgba(15, 41, 66, 0.05), 0 1px 3px rgba(15, 41, 66, 0.04);
+  --shadow-md:
+    0 8px 24px -6px rgba(15, 41, 66, 0.09),
+    0 2px 6px rgba(15, 41, 66, 0.04);
+  --shadow-lg:
+    0 20px 44px -12px rgba(15, 41, 66, 0.16),
+    0 4px 14px rgba(15, 41, 66, 0.06);
+  --shadow-glass:
+    0 12px 32px -10px rgba(15, 41, 66, 0.1),
+    0 2px 8px rgba(15, 41, 66, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+html.dark {
+  /* Nocturnal Blueprint Dark Canvas & Smoked Frosted Surfaces */
+  --bg-canvas: #07111f;
+  --bg-surface: #0e1d31;
+  --bg-subtle: #142740;
+  --border-default: rgba(148, 179, 214, 0.2);
+  --border-strong: rgba(148, 179, 214, 0.34);
+
+  /* Dark Frosted Glassmorphism Tokens */
+  --glass-bg: rgba(14, 29, 49, 0.72);
+  --glass-bg-strong: rgba(11, 24, 42, 0.88);
+  --glass-border: rgba(148, 179, 214, 0.2);
+  --glass-strong-border: rgba(148, 179, 214, 0.28);
+  --glass-specular: rgba(255, 255, 255, 0.12);
+  --glass-ring: rgba(2, 8, 18, 0.35);
+  --glass-dark-bg: rgba(6, 15, 28, 0.74);
+  --glass-dark-border: rgba(148, 179, 214, 0.26);
+
+  /* Hero Bottom Blend into Nocturnal Canvas */
+  --hero-bottom-fade: linear-gradient(
+    to top,
+    rgba(7, 17, 31, 1) 0%,
+    rgba(7, 17, 31, 0.5) 45%,
+    rgba(7, 17, 31, 0) 100%
+  );
+
+  /* Luminous Slate Ink — WCAG AA/AAA against #0E1D31 */
+  --brand-navy: #0f2942;
+  --brand-navy-elevated: #173a5e;
+  --text-primary: #f1f6fc;
+  --text-secondary: #b6c8dc;
+  --text-muted: #829bb5;
+
+  /* Crisp Luminous Blueprint Blue */
+  --brand-blue: #3b82f6;
+  --brand-blue-hover: #2563eb;
+  --brand-blue-text: #60a5fa;
+  --brand-blue-soft: rgba(59, 130, 246, 0.18);
+
+  /* Dark Semantic Roles */
+  --semantic-success: #5eead4;
+  --semantic-success-soft: rgba(20, 184, 166, 0.18);
+  --semantic-whatsapp: #16a34a;
+  --semantic-whatsapp-hover: #15803d;
+  --semantic-warning: #fcd34d;
+  --semantic-warning-soft: rgba(245, 158, 11, 0.18);
+  --semantic-star: #fbbf24;
+  --semantic-danger: #fca5a5;
+  --semantic-danger-soft: rgba(239, 68, 68, 0.18);
+
+  /* Deep Nocturnal Elevation & Specular Rim */
+  --shadow-sm:
+    0 1px 2px rgba(2, 8, 18, 0.35), 0 1px 3px rgba(2, 8, 18, 0.25);
+  --shadow-md:
+    0 10px 28px -6px rgba(2, 8, 18, 0.5),
+    0 3px 8px rgba(2, 8, 18, 0.3);
+  --shadow-lg:
+    0 24px 52px -12px rgba(2, 8, 18, 0.65),
+    0 6px 18px rgba(2, 8, 18, 0.38);
+  --shadow-glass:
+    0 16px 40px -12px rgba(2, 8, 18, 0.55),
+    0 2px 10px rgba(2, 8, 18, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
