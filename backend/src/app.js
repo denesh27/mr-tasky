@@ -35,6 +35,7 @@ export const createApp = () => {
   app.use(
     helmet({
       crossOriginResourcePolicy: { policy: "cross-origin" },
+      referrerPolicy: { policy: "strict-origin-when-cross-origin" },
       contentSecurityPolicy: {
         directives: {
           defaultSrc: ["'self'"],
@@ -44,6 +45,8 @@ export const createApp = () => {
             "blob:",
             "https://tile.openstreetmap.org",
             "https://*.tile.openstreetmap.org",
+            "https://server.arcgisonline.com",
+            "https://*.basemaps.cartocdn.com",
           ],
           styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
           fontSrc: ["'self'", "https://fonts.gstatic.com"],

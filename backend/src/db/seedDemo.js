@@ -22,6 +22,7 @@ const DEFAULT_CATEGORIES = [
       "Leak detection, pipe repairs, water heater installation, and drain unclogging.",
     icon: "Droplets",
     featured: true,
+    image: "/images/categories/plumbing.jpg",
   },
   {
     name: "Electrical",
@@ -29,6 +30,7 @@ const DEFAULT_CATEGORIES = [
       "Certified wiring, DB box upgrades, ceiling fan mounting, and fault troubleshooting.",
     icon: "Zap",
     featured: true,
+    image: "/images/categories/electrical.jpg",
   },
   {
     name: "HVAC Services",
@@ -36,6 +38,7 @@ const DEFAULT_CATEGORIES = [
       "Aircond chemical overhaul, gas top-up, compressor diagnostics, and new unit installation.",
     icon: "Wind",
     featured: true,
+    image: "/images/categories/hvac-services.png",
   },
   {
     name: "House Cleaning",
@@ -43,6 +46,7 @@ const DEFAULT_CATEGORIES = [
       "Deep home sanitization, move-in/move-out cleaning, and recurring domestic upkeep.",
     icon: "Sparkles",
     featured: true,
+    image: "/images/categories/house-cleaning.jpg",
   },
   {
     name: "Car Detailing",
@@ -50,6 +54,7 @@ const DEFAULT_CATEGORIES = [
       "Mobile interior steam wash, paint correction, and ceramic coating at your doorstep.",
     icon: "Car",
     featured: true,
+    image: "/images/categories/car-detailing.jpg",
   },
   {
     name: "Locksmith",
@@ -57,6 +62,7 @@ const DEFAULT_CATEGORIES = [
       "24/7 emergency unlocking, digital smart lock fitting, and grille lock replacement.",
     icon: "KeyRound",
     featured: true,
+    image: "/images/categories/locksmith.jpg",
   },
   {
     name: "Painter",
@@ -64,6 +70,7 @@ const DEFAULT_CATEGORIES = [
       "Interior and exterior house painting with waterproofing primer and neat finishes.",
     icon: "PaintRoller",
     featured: false,
+    image: "/images/categories/painter.png",
   },
   {
     name: "Handyman",
@@ -71,6 +78,7 @@ const DEFAULT_CATEGORIES = [
       "Furniture assembly, TV wall mounting, hinge repair, and odd jobs around the house.",
     icon: "Wrench",
     featured: false,
+    image: "/images/categories/handyman.jpg",
   },
   {
     name: "Pest Control",
@@ -78,6 +86,7 @@ const DEFAULT_CATEGORIES = [
       "Termite barrier treatment, cockroach gel baiting, and safe residential fogging.",
     icon: "BugOff",
     featured: false,
+    image: "/images/categories/pest-control.jpg",
   },
   {
     name: "Moving Services",
@@ -85,6 +94,7 @@ const DEFAULT_CATEGORIES = [
       "Lorry transport, protective wrapping, and careful condo/landed house relocations.",
     icon: "Truck",
     featured: false,
+    image: "/images/categories/moving-services.jpg",
   },
   {
     name: "Landscaping & Gardening",
@@ -92,6 +102,7 @@ const DEFAULT_CATEGORIES = [
       "Turf trimming, tree pruning, outdoor drainage, and garden redesign.",
     icon: "Trees",
     featured: false,
+    image: "/images/categories/landscaping-gardening.jpg",
   },
   {
     name: "Mechanic",
@@ -99,6 +110,7 @@ const DEFAULT_CATEGORIES = [
       "Mobile battery replacement, diagnostic scanning, brake pads, and routine servicing.",
     icon: "Car",
     featured: false,
+    image: "/images/categories/mechanic.jpg",
   },
   {
     name: "Carpet & Upholstery Cleaning",
@@ -106,6 +118,7 @@ const DEFAULT_CATEGORIES = [
       "Deep steam extraction for carpets, fabric sofas, mattresses, and dining chairs.",
     icon: "Sparkles",
     featured: false,
+    image: "/images/categories/carpet-upholstery-cleaning.png",
   },
   {
     name: "Flooring & Tiling",
@@ -113,6 +126,7 @@ const DEFAULT_CATEGORIES = [
       "Ceramic tile replacement, SPC vinyl plank installation, and regrouting.",
     icon: "Grid2x2",
     featured: false,
+    image: "/images/categories/flooring-tiling.jpg",
   },
   {
     name: "Lawn Mowing & Maintenance",
@@ -120,6 +134,7 @@ const DEFAULT_CATEGORIES = [
       "Scheduled grass cutting, edging, weed removal, and green waste clearing.",
     icon: "Trees",
     featured: false,
+    image: "/images/categories/lawn-mowing-maintenance.jpg",
   },
   {
     name: "Pool & Spa Services",
@@ -127,6 +142,7 @@ const DEFAULT_CATEGORIES = [
       "Pool skimming, water pH balancing, sand filter backwashing, and pump checks.",
     icon: "LifeBuoy",
     featured: false,
+    image: "/images/categories/pool-spa-services.jpg",
   },
   {
     name: "Pressure Washing",
@@ -134,6 +150,7 @@ const DEFAULT_CATEGORIES = [
       "High-pressure moss and grime removal for car porches, driveways, and walls.",
     icon: "Waves",
     featured: false,
+    image: "/images/categories/pressure-washing.jpg",
   },
   {
     name: "Roofing & Gutter Services",
@@ -141,6 +158,7 @@ const DEFAULT_CATEGORIES = [
       "Roof tile leak repairs, concrete slab waterproofing, and rain gutter clearing.",
     icon: "Home",
     featured: false,
+    image: "/images/categories/roofing-gutter-services.jpg",
   },
   {
     name: "Window Cleaning",
@@ -148,6 +166,7 @@ const DEFAULT_CATEGORIES = [
       "Streak-free glass sliding door, high window, and frame track cleaning.",
     icon: "Sparkles",
     featured: false,
+    image: "/images/categories/window-cleaning.jpg",
   },
   {
     name: "Windshield Repair",
@@ -155,6 +174,7 @@ const DEFAULT_CATEGORIES = [
       "Stone-chip resin repair and mobile windscreen replacement at your home or office.",
     icon: "Car",
     featured: false,
+    image: "/images/categories/windshield-repair.jpg",
   },
 ];
 
@@ -222,9 +242,28 @@ export const seedDemoData = async () => {
           .replace(/[^a-z0-9]+/g, "-")
           .replace(/^-|-$/g, "");
         await client.query(
-          `INSERT INTO categories (categoryname, description, slug, icon_name, is_featured, sort_order)
-           VALUES ($1, $2, $3, $4, $5, $6)`,
-          [cat.name, cat.description, slug, cat.icon, cat.featured, i + 1],
+          `INSERT INTO categories (categoryname, description, category_image, slug, icon_name, is_featured, sort_order)
+           VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+          [
+            cat.name,
+            cat.description,
+            cat.image || null,
+            slug,
+            cat.icon,
+            cat.featured,
+            i + 1,
+          ],
+        );
+      }
+    } else {
+      for (const cat of DEFAULT_CATEGORIES) {
+        if (!cat.image) continue;
+        await client.query(
+          `UPDATE categories
+           SET category_image = $1
+           WHERE LOWER(categoryname) = LOWER($2)
+             AND (category_image IS NULL OR BTRIM(category_image) = '')`,
+          [cat.image, cat.name],
         );
       }
     }
